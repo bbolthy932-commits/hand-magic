@@ -38,7 +38,7 @@ button:disabled{opacity:.45} .effect.active{background:linear-gradient(135deg,#a
   <canvas id="magic"></canvas>
   <video id="camera" playsinline muted></video>
   <video id="camPreview" playsinline muted></video>
-  <div class="top"><div class="brand">✦ HAND MAGIC</div><div class="pill">ADVANCED FX · LIVE TRACKING</div></div>
+  <div class="top"><div class="brand">✦ HAND MAGIC <span style="font-size:10px;opacity:0.75;letter-spacing:1px;">· BY CHINNA</span></div><div class="pill">ADVANCED FX · LIVE TRACKING</div></div>
   <section class="panel">
     <div class="row"><div id="status">Camera not started</div><div class="pill" id="fps">-- FPS</div></div>
     <div id="gesture">Waiting for your hand…</div>
@@ -55,7 +55,7 @@ button:disabled{opacity:.45} .effect.active{background:linear-gradient(135deg,#a
       <div style="font-size:42px;margin:10px">🖐️ ✨</div>
       <p>Use your hand like a magic controller. Move a glowing energy orb, create particles, pinch to grab and spread two fingers to zoom.</p>
       <button id="begin">ENABLE CAMERA & START</button>
-      <div class="small">Camera permission is required. Works on HTTPS or localhost.</div>
+      <div class="small">Created by chinna · Camera permission is required. Works on HTTPS or localhost.</div>
     </div>
   </div>
 </div>
@@ -79,6 +79,7 @@ const resetBtn=document.querySelector("#reset");
 let landmarker=null,stream=null,running=false,lastVideoTime=-1,lastFrame=0,frames=0,fpsStamp=0;
 let hand=null,gesture="No hand",orb={x:.5,y:.48,targetX:.5,targetY:.48,scale:1,targetScale:1};
 let grabbed=false,particles=[],trail=[],lastPinch=false,prevPalm=null;
+let fireParticles=[], effectMode="HOLOGRAM";
 let W=innerWidth,H=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
 
 function resize(){
